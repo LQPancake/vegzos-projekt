@@ -128,14 +128,14 @@ function resetForm() {
         <div className="container">
           {books.map(book => (
             <Card
-                key={book.id}
+                key={book.book_id}
                 author={book.author}
                 title={book.title}
                 published_year={book.published_year}
                 category={book.category}
                 price={book.price}
-                onCardDelete={() => onCardDelete(book.id)}
-                onCardEdit={() => onCardEdit(book.id)}
+                onCardDelete={() => onCardDelete(book.book_id)}
+                onCardEdit={() => onCardEdit(book.book_id)}
             />
           ))}
         </div>

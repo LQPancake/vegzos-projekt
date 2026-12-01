@@ -1,24 +1,23 @@
-import './App.css'
-import Navbar from './components/Navbar'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
-
-
   return (
-    <div>
-      <Navbar />
+    <BrowserRouter>
+      <Routes>
+        {/* Fő oldal */}
+        <Route path="/" element={<Home />} />
 
-      <main className="p-8">
-        <h1 className="text-3xl font-bold">
-          Üdv az XYZ Könyvtár oldalán!
-        </h1>
+        {/* Bejelentkezés */}
+        <Route path="/login" element={<Login />} />
 
-        <p className="mt-4 text-gray-500">
-          asd
-        </p>
-
-      </main>
-    </div>
+        {/* Regisztráció */}
+        <Route path="/register" element={<Register />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

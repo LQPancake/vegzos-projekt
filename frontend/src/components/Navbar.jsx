@@ -1,56 +1,63 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = [
-    { name: "Főoldal", href: "#" },
-    { name: "Rólunk", href: "#about" },
-    { name: "Szolgáltatások", href: "#services" },
-    { name: "Kapcsolat", href: "#contact" },
+    { name: "Főoldal", to: "/" },
+    { name: "Rólunk", to: "/#about" },
+    { name: "Szolgáltatások", to: "/#services" },
+    { name: "Kapcsolat", to: "/#contact" },
   ];
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <nav className="w-full bg-white shadow-md">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* Logó */}
-        <a href="#" className="text-2xl font-bold text-blue-600">
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="text-2xl font-bold text-blue-600"
+        >
           XYZ Könyvtár
-        </a>
+        </Link>
 
-        {/* Asztal menü */}
+        {/* Asztali menü */}
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
+              to={link.to}
               className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
         </div>
 
-        {/* Asztal gombok */}
+        {/* Asztali gombok */}
         <div className="hidden md:flex items-center gap-3">
-          <a
-            href="/login"
+          <Link
+            to="/login"
             className="px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
           >
             Login
-          </a>
+          </Link>
 
-          <a
-            href="/register"
+          <Link
+            to="/register"
             className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
           >
             Register
-          </a>
+          </Link>
         </div>
 
-        {/* Mobile menü gomb */}
+        {/* Mobilmenü gomb */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="md:hidden text-gray-700 text-2xl"
@@ -61,37 +68,37 @@ function Navbar() {
         </button>
       </div>
 
-      {/* Mobile menü */}
+      {/* Mobilmenü */}
       {menuOpen && (
         <div className="md:hidden flex flex-col gap-4 px-6 pb-5">
           {links.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
+              to={link.to}
+              onClick={closeMenu}
               className="text-gray-700 hover:text-blue-600 font-medium"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
 
-          {/* Mobile gombok */}
+          {/* Mobil gombok */}
           <div className="flex flex-col gap-3 pt-2">
-            <a
-              href="/login"
-              onClick={() => setMenuOpen(false)}
+            <Link
+              to="/login"
+              onClick={closeMenu}
               className="text-center px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
             >
               Login
-            </a>
+            </Link>
 
-            <a
-              href="/register"
-              onClick={() => setMenuOpen(false)}
+            <Link
+              to="/register"
+              onClick={closeMenu}
               className="text-center px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
             >
               Register
-            </a>
+            </Link>
           </div>
         </div>
       )}

@@ -1,50 +1,102 @@
-import { useState } from 'react'
+
+import { useState } from "react";
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const links = [
+    { name: "Főoldal", href: "#" },
+    { name: "Rólunk", href: "#about" },
+    { name: "Szolgáltatások", href: "#services" },
+    { name: "Kapcsolat", href: "#contact" },
+  ];
 
   return (
-    <div className="navbar bg-base-100 shadow-md px-6">
+    <nav className="w-full bg-white shadow-md">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
-      {/* Logo */}
-      <div className="flex-1">
-        <a className="text-xl font-bold">
+        {/* Logó */}
+        <a href="#" className="text-2xl font-bold text-blue-600">
           XYZ Könyvtár
         </a>
-      </div>
 
-      {/* Desktop navigation */}
-      <div className="hidden md:flex gap-6">
-        <a href="/" className="btn btn-ghost">Főoldal</a>
-        <a href="/about" className="btn btn-ghost">A könyvtárról</a>
-        <a href="/services" className="btn btn-ghost">Szolgáltatások</a>
-        <a href="/contact" className="btn btn-ghost">Kapcsolatfelvétel</a>
-      </div>
+        {/* Asztal menü */}
+        <div className="hidden md:flex items-center gap-8">
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+            >
+              {link.name}
+            </a>
+          ))}
+        </div>
 
-      {/* Mobile menu button */}
-      <div className="md:hidden">
+        {/* Asztal gombok */}
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href="/login"
+            className="px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
+          >
+            Login
+          </a>
+
+          <a
+            href="/register"
+            className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+          >
+            Register
+          </a>
+        </div>
+
+        {/* Mobile menü gomb */}
         <button
-          className="btn btn-square btn-ghost"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
+          className="md:hidden text-gray-700 text-2xl"
+          aria-label="Menü megnyitása"
           aria-expanded={menuOpen}
         >
-          ☰
+          {menuOpen ? "✕" : "☰"}
         </button>
       </div>
 
-      {/* Mobile navigation */}
+      {/* Mobile menü */}
       {menuOpen && (
-        <div className="absolute top-16 left-0 w-full bg-base-100 shadow-md p-4 flex flex-col gap-3 md:hidden z-50">
-          <a href="/" onClick={() => setMenuOpen(false)}>Főoldal</a>
-          <a href="/about" onClick={() => setMenuOpen(false)}>A könyvtárról</a>
-          <a href="/services" onClick={() => setMenuOpen(false)}>Szolgáltatások</a>
-          <a href="/contact" onClick={() => setMenuOpen(false)}>Kapcsolatfelvétel</a>
+        <div className="md:hidden flex flex-col gap-4 px-6 pb-5">
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="text-gray-700 hover:text-blue-600 font-medium"
+            >
+              {link.name}
+            </a>
+          ))}
+
+          {/* Mobile gombok */}
+          <div className="flex flex-col gap-3 pt-2">
+            <a
+              href="/login"
+              onClick={() => setMenuOpen(false)}
+              className="text-center px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
+            >
+              Login
+            </a>
+
+            <a
+              href="/register"
+              onClick={() => setMenuOpen(false)}
+              className="text-center px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+            >
+              Register
+            </a>
+          </div>
         </div>
       )}
-
-    </div>
-  )
+    </nav>
+  );
 }
 
-export default Navbar
+export default Navbar;

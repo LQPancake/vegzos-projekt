@@ -1,9 +1,12 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const [darkMode, setDarkMode] = useState(
+  localStorage.getItem("theme") === "dark"
+  );
 
   const links = [
     { name: "Főoldal", to: "/" },
@@ -14,8 +17,18 @@ function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const toggleDarkMode = () => {
+    const newMode = !darkMode;
+    setDarkMode(newMode);
+
+    document.documentElement.classList.toggle("dark", newMode);
+    localStorage.setItem("theme", newMode ? "dark" : "light");
+};
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
   return (
-    <nav className="w-full bg-white shadow-md">
+    <nav className="w-full bg-white shadow-md dark:bg-gray-800 dark:text-white transition-colors">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* Logó */}
@@ -33,7 +46,7 @@ function Navbar() {
             <Link
               key={link.name}
               to={link.to}
-              className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
+              className="text-gray-700 dark:text-gray-200 hover:text-blue-600 transition-colors font-medium "
             >
               {link.name}
             </Link>
@@ -42,6 +55,13 @@ function Navbar() {
 
         {/* Asztali gombok */}
         <div className="hidden md:flex items-center gap-3">
+          <button
+            onClick={toggleDarkMode}
+            className="p-2 rounded-lg bg-gray-200 dark:bg-gray-700
+          text-gray-800 dark:text-white transition-colors"
+          >
+            {darkMode ? "☀️" : "🌙"}
+          </button>
           <Link
             to="/login"
             className="px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
@@ -51,7 +71,7 @@ function Navbar() {
 
           <Link
             to="/register"
-            className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+            className="px-5 py-2 bg-blue-600 texst-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
           >
             Register
           </Link>

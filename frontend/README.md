@@ -1,19 +1,53 @@
-# React + Vite
+1. Projekt neve:
+* XYZ Könyvtár
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+2\. Projekt leírása:
 
-## React Compiler
+&#x09;Cél
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+&#x09;  Könyvtár rendszer/oldal ami egyszerűsíti és hatékonyabbá tesz többféle rendszert
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+&#x09;Milyen problémát old meg?
 
-## Expanding the ESLint configuration
+&#x09;
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+&#x09;Kik használják?
+
+&#x09; 
+
+3\. Főbb funkciók:
+
+Regisztráció és bejelentkezés fiók rendszer
+
+Könyv keresőmotor
+
+Könyvfoglaló rendszer
+
+Kölcsönzés kezelő rendszer
+
+Adminisztráció
+
+
+
+4\. Technológiák:
+
+React, Vite, Tailwind CSS, Node.js, MySQL
+
+
+
+5\. Projekt felépítése (mappastruktúra):
+
+src ->
+
+&#x20;assets:
+
+&#x20;components: Card.jsx, Form.jsx, Navbar.jsx
+
+&#x20;context: ThemeContext.jsx(Emlékez a felhasználó sötét/világos mód preferenciájára)
+
+&#x20;pages: Home.jsx, Login.jsx, Register.jsx, ResetPassword.jsx
+
+App.css, App.jsx, index.ccs, main.jsx
+

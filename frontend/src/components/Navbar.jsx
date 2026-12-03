@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 
 function Navbar() {
+  const { user, isLoggedIn, logout } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [darkMode, setDarkMode] = useState(
@@ -16,6 +19,12 @@ function Navbar() {
   ];
 
   const closeMenu = () => setMenuOpen(false);
+
+    const handleLogout = () => {
+    logout();
+    closeMenu();
+    navigate("/");
+  };
 
   const toggleDarkMode = () => {
     const newMode = !darkMode;
@@ -62,19 +71,35 @@ function Navbar() {
           >
             {darkMode ? "☀️" : "🌙"}
           </button>
-          <Link
-            to="/login"
-            className="px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
-          >
-            Login
-          </Link>
 
-          <Link
-            to="/register"
-            className="px-5 py-2 bg-blue-600 texst-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
-          >
-            Register
-          </Link>
+          {isLoggedIn ? (
+            <>
+              <span className="font-medium text-gray-700 dark:text-gray-200">
+                {user.user_name}
+              </span>
+              <button
+                onClick={handleLogout}
+                className="px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
+              >
+                Kijelentkezés
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
+              >
+                Login
+              </Link>
+              <Link
+                to="/register"
+                className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobilmenü gomb */}
@@ -104,21 +129,36 @@ function Navbar() {
 
           {/* Mobil gombok */}
           <div className="flex flex-col gap-3 pt-2">
-            <Link
-              to="/login"
-              onClick={closeMenu}
-              className="text-center px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
-            >
-              Login
-            </Link>
-
-            <Link
-              to="/register"
-              onClick={closeMenu}
-              className="text-center px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
-            >
-              Register
-            </Link>
+            {isLoggedIn ? (
+              <>
+                <span className="text-center font-medium text-gray-700">
+                  {user.user_name}
+                </span>
+                <button
+                  onClick={handleLogout}
+                  className="text-center px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
+                >
+                  Kijelentkezés
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  onClick={closeMenu}
+                  className="text-center px-5 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-colors font-medium"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={closeMenu}
+                  className="text-center px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                >
+                  Register
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}
